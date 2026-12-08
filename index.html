@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C &amp; J Real Estate | Estudio Inmobiliario</title>
+  <style>
+    :root {
+      --bg-main: #071324;
+      --bg-surface: #0e203b;
+      --bg-card: #122848;
+      --accent-gold: #d4af37;
+      --accent-gold-soft: #f0d675;
+      --accent-blue: #1e4b8a;
+      --text-main: #f4f7fb;
+      --text-muted: #b6c4d8;
+      --border-soft: rgba(212, 175, 55, 0.28);
+      --wa-green: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 19, 36, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      color: var(--accent-gold-soft);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-gold), #9e7b1b);
+      color: #071324;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-gold-soft);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-soft);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #b99124);
+      color: #071324;
+      border-color: transparent;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      color: #071324;
+    }
+
+    .btn-danger {
+      background: rgba(168, 38, 54, 0.22);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: rgba(185, 28, 28, 0.4);
+      color: #ffffff;
+    }
+
+    @keyframes kenBurnsSlow {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.11) translate3d(-1.5%, -1.2%, 0);
+      }
+      100% {
+        transform: scale(1.04) translate3d(1%, -0.5%, 0);
+      }
+    }
+
+    .hero-motion-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      transform-origin: center center;
+    }
+
+    .motion-enabled {
+      animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .hero > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at top right, rgba(30, 75, 138, 0.45), transparent 60%),
+                  linear-gradient(180deg, rgba(14, 32, 59, 0.75), var(--bg-main));
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: var(--accent-gold-soft);
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--accent-gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .currency-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .currency-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .currency-controls input,
+    .currency-controls select {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+
+    .currency-result {
+      font-weight: 700;
+      color: var(--accent-gold-soft);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+    }
+
+    .card-media {
+      position: relative;
+      height: 215px;
+      background: #091629;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card-media:hover img {
+      transform: scale(1.05);
+    }
+
+    .watermark {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7, 19, 36, 0.72);
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), #b99124);
+      color: #071324;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-gold), #b99124);
+      color: #071324;
+      border-color: transparent;
+    }
+
+    .photo-count {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 19, 36, 0.82);
+      color: var(--accent-gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-location {
+      font-size: 0.82rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-gold-soft);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      color: var(--accent-gold-soft);
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .sister-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(18, 40, 72, 0.95), rgba(14, 32, 59, 0.95));
+      border: 1px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .admin-panel {
+      display: none;
+      margin: 24px auto;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    body.admin-open .admin-panel,
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-box {
+      background: rgba(7, 19, 36, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .admin-box h3 {
+      color: var(--accent-gold-soft);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--accent-gold-soft);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .field input[type="color"] {
+      height: 40px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .admin-status {
+      font-size: 0.86rem;
+      color: var(--accent-gold-soft);
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 18, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open,
+    .modal-backdrop.auto-shared-open {
+      display: flex !important;
+      z-index: 9999 !important;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-gold);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #060f1c;
+      height: 360px;
+      margin-bottom: 12px;
+    }
+
+    .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .thumbs img {
+      width: 76px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.65;
+      border: 2px solid transparent;
+    }
+
+    .thumbs img.active {
+      opacity: 1;
+      border-color: var(--accent-gold);
+    }
+
+    footer {
+      padding: 32px 0;
+      background: #050e1b;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-gold-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .privacy-trigger {
+      background: none;
+      border: 1px solid var(--border-soft);
+      color: var(--accent-gold-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .privacy-trigger:hover {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .privacy-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .privacy-body strong {
+      color: var(--accent-gold-soft);
+    }
+
+    .a11y-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .a11y-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 280px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      z-index: 450;
+    }
+
+    .a11y-popover.open {
+      display: block;
+    }
+
+    .a11y-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .a11y-group {
+      margin-bottom: 10px;
+    }
+
+    .a11y-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .a11y-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .a11y-opt {
+      flex: 1;
+      min-width: 68px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-opt:hover,
+    .a11y-opt.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(135deg, var(--accent-gold), #b99124);
+      color: #071324;
+    }
+
+    body.a11y-high-contrast {
+      --bg-main: #000000 !important;
+      --bg-surface: #0b0b0b !important;
+      --bg-card: #121212 !important;
+      --text-main: #ffffff !important;
+      --text-muted: #f3f4f6 !important;
+      --border-soft: #fde047 !important;
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+
+    body.a11y-high-contrast header,
+    body.a11y-high-contrast footer,
+    body.a11y-high-contrast .hero,
+    body.a11y-high-contrast .card,
+    body.a11y-high-contrast .info-card,
+    body.a11y-high-contrast .currency-bar,
+    body.a11y-high-contrast .sister-card,
+    body.a11y-high-contrast .modal-box,
+    body.a11y-high-contrast .admin-panel,
+    body.a11y-high-contrast .admin-box,
+    body.a11y-high-contrast .a11y-popover {
+      background: #0b0b0b !important;
+      background-image: none !important;
+      border-color: #fde047 !important;
+    }
+
+    body.a11y-high-contrast h1,
+    body.a11y-high-contrast h2,
+    body.a11y-high-contrast h3,
+    body.a11y-high-contrast p,
+    body.a11y-high-contrast li,
+    body.a11y-high-contrast span,
+    body.a11y-high-contrast label,
+    body.a11y-high-contrast .card-title,
+    body.a11y-high-contrast .card-desc,
+    body.a11y-high-contrast .card-location,
+    body.a11y-high-contrast .card-price,
+    body.a11y-high-contrast .currency-result {
+      color: #ffffff !important;
+    }
+
+    body.a11y-high-contrast .btn-gold,
+    body.a11y-high-contrast .status-badge,
+    body.a11y-high-contrast .a11y-opt.active,
+    body.a11y-high-contrast .filter-btn.active {
+      background: #fde047 !important;
+      color: #000000 !important;
+      border-color: #fde047 !important;
+    }
+
+    body.a11y-font-lg {
+      font-size: 116% !important;
+    }
+
+    body.a11y-font-xl {
+      font-size: 134% !important;
+    }
+
+    body.a11y-font-lg p,
+    body.a11y-font-lg li,
+    body.a11y-font-lg a,
+    body.a11y-font-lg button,
+    body.a11y-font-lg .card-desc {
+      font-size: 1.08em;
+    }
+
+    body.a11y-font-xl p,
+    body.a11y-font-xl li,
+    body.a11y-font-xl a,
+    body.a11y-font-xl button,
+    body.a11y-font-xl .card-desc {
+      font-size: 1.18em;
+    }
+
+    body.a11y-highlight-links a,
+    body.a11y-highlight-links button.privacy-trigger,
+    body.a11y-highlight-links .nav-link,
+    body.a11y-highlight-links .social-link {
+      outline: 3px solid #fde047 !important;
+      outline-offset: 2px;
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+      background-color: rgba(253, 224, 71, 0.24) !important;
+      color: #fef08a !important;
+    }
+
+
+    .lead-form-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px solid var(--border-soft);
+    }
+
+    .lead-form-box h4,
+    .lead-form-box h3 {
+      color: var(--accent-gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lead-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--accent-gold-soft);
+      min-height: 20px;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--wa-green);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.06);
+    }
+
+    .wa-float svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <span id="brandName">C &amp; J Real Estate</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link" data-i18n="nav_home">Inicio</a>
+        <a href="#propiedades" class="nav-link" data-i18n="nav_properties">Propiedades</a>
+        <a href="#servicios" class="nav-link" data-i18n="nav_services">Servicios</a>
+        <a href="#zonas-alianzas" class="nav-link" data-i18n="nav_zones">Zonas / Alianzas</a>
+        <a href="#nosotros" class="nav-link" data-i18n="nav_about">Nosotros</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn" id="langToggle" aria-label="Cambiar idioma">ES / ENG</button>
+        <button type="button" class="btn btn-gold" id="adminToggle" data-i18n="admin_btn" aria-expanded="true" aria-controls="adminPanel">Modo Admin</button>
+        <div class="a11y-wrap">
+          <button type="button" class="btn" id="a11yToggleBtn" aria-expanded="false" aria-controls="a11yPopover" aria-label="Opciones de accesibilidad">Accesibilidad</button>
+          <div id="a11yPopover" class="a11y-popover" role="region" aria-label="Widget de accesibilidad">
+            <div class="a11y-title" id="a11yTitle">Accesibilidad</div>
+            <div class="a11y-group">
+              <span class="a11y-label" id="a11yContrastLabel">Contraste</span>
+              <div class="a11y-row">
+                <button type="button" class="a11y-opt" id="a11yContrastBtn">Alto contraste</button>
+              </div>
+            </div>
+            <div class="a11y-group">
+              <span class="a11y-label" id="a11yFontLabel">Tamaño de letra</span>
+              <div class="a11y-row">
+                <button type="button" class="a11y-opt active" data-font-scale="normal" id="a11yFontNormal">Normal</button>
+                <button type="button" class="a11y-opt" data-font-scale="lg" id="a11yFontLg">A+</button>
+                <button type="button" class="a11y-opt" data-font-scale="xl" id="a11yFontXl">A++</button>
+              </div>
+            </div>
+            <div class="a11y-group">
+              <span class="a11y-label" id="a11yLinksLabel">Enlaces</span>
+              <div class="a11y-row">
+                <button type="button" class="a11y-opt" id="a11yLinksBtn">Resaltar enlaces</button>
+              </div>
+            </div>
+            <div class="a11y-row" style="margin-top:8px;">
+              <button type="button" class="btn" style="width:100%; padding:6px 10px; font-size:0.78rem;" id="a11yResetBtn">Restablecer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="adminPanel" class="admin-panel open" aria-label="Estudio visual de administración">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 style="color:var(--accent-gold-soft); font-size:1.35rem;" data-i18n="admin_title">Estudio Visual de Administración</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem;" data-i18n="admin_sub">Cambia colores, crea nuevas propiedades, edita las existentes y descarga tu index.html listo.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-gold" id="downloadHtmlBtn" data-i18n="download_btn">Descargar HTML actualizado</button>
+          <button type="button" class="btn" id="resetDemoBtn" data-i18n="reset_btn">Restaurar valores</button>
+        </div>
+      </div>
+
+      <div class="admin-box" id="pinSecurityBox">
+        <h3>Seguridad con PIN</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="newAdminPinInput">PIN actual o nuevo PIN de administración</label>
+            <input type="text" id="newAdminPinInput" placeholder="Ej: 2026">
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label style="opacity:0; pointer-events:none;">Acción</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="saveAdminPinBtn">Guardar PIN</button>
+              <button type="button" class="btn" id="lockAdminBtn">Bloquear Admin</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-status" id="adminPinStatus">PIN activo: solo quien conozca el PIN podrá editar o descargar el HTML.</div>
+      </div>
+
+      <div class="admin-box">
+        <h3 data-i18n="adm_colors_title">Colores y Moneda</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="colorBg" data-i18n="adm_color_bg">Color de fondo principal</label>
+            <input type="color" id="colorBg" value="#071324">
+          </div>
+          <div class="field">
+            <label for="colorSurface" data-i18n="adm_color_surface">Color de paneles / tarjetas</label>
+            <input type="color" id="colorSurface" value="#122848">
+          </div>
+          <div class="field">
+            <label for="colorGold" data-i18n="adm_color_gold">Color dorado / acento</label>
+            <input type="color" id="colorGold" value="#d4af37">
+          </div>
+          <div class="field">
+            <label for="rateInput" data-i18n="adm_rate_label">Tasa COP por 1 USD</label>
+            <input type="number" id="rateInput" value="4100" min="100" step="10">
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-box" id="heroCoverBox">
+        <h3>Imagen de Portada en Movimiento</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="heroCoverUrl">Ruta o enlace de imagen de portada</label>
+            <input type="text" id="heroCoverUrl" placeholder="img/portada.jpg o https://...">
+          </div>
+          <div class="field">
+            <label for="heroCoverFile">O elegir portada desde tu PC</label>
+            <input type="file" id="heroCoverFile" accept="image/*">
+            <div id="heroCoverPreview" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"><img src="" alt="Vista previa" style="width:52px; height:38px; object-fit:cover; border-radius:4px; border:1px solid var(--border-soft);"></div>
+          </div>
+        </div>
+        <div class="admin-status" id="heroCoverStatus">Portada cargada desde tu PC.</div>
+      </div>
+
+      <div class="admin-box" id="addPropertyBox">
+        <h3 data-i18n="adm_add_title">Agregar Nueva Propiedad</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="newPropTitleEs" data-i18n="adm_new_title">Título de la nueva propiedad</label>
+            <input type="text" id="newPropTitleEs" placeholder="Ej: Casa Campestre en Envigado">
+          </div>
+          <div class="field">
+            <label for="newPropLocation" data-i18n="adm_location">Ubicación / Zona</label>
+            <input type="text" id="newPropLocation" placeholder="Ej: Loma El Escobero, Envigado">
+          </div>
+          <div class="field">
+            <label for="newPropBadge">Etiqueta en foto</label>
+            <select id="newPropBadge">
+              <option value="Disponible">Disponible</option>
+              <option value="Destacada">Destacada</option>
+              <option value="Oportunidad">Oportunidad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newPropPriceCop" data-i18n="adm_price_cop">Precio (COP)</label>
+            <input type="number" id="newPropPriceCop" placeholder="750000000" step="1000000">
+          </div>
+          <div class="field">
+            <label for="newPropPhotos" data-i18n="adm_new_photos">Fotos (rutas o enlaces separados por coma)</label>
+            <input type="text" id="newPropPhotos" placeholder="img/prop1.jpg, img/prop2.jpg">
+          </div>
+          <div class="field">
+            <label for="newPropPhotoFiles">O seleccionar fotos desde tu PC (se incrustan al descargar)</label>
+            <input type="file" id="newPropPhotoFiles" accept="image/*" multiple="">
+            <div id="newPropFilePreview" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
+          </div>
+        </div>
+        <div class="admin-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="newPropDescEs" data-i18n="adm_desc">Descripción (Español)</label>
+            <textarea id="newPropDescEs" rows="2" placeholder="Describe las características principales del inmueble..."></textarea>
+          </div>
+          <div class="field">
+            <label for="newPropDescEn">Descripción (English)</label>
+            <textarea id="newPropDescEn" rows="2" placeholder="Describe the property in English (or leave blank for auto-EN)..."></textarea>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" id="addPropBtn" data-i18n="adm_add_btn">+ Agregar nueva propiedad</button>
+        <div class="admin-status" id="newPropStatus">Propiedad "Coral Bay, vivir e invertir frente al mar" agregada con 7 foto(s).</div>
+      </div>
+
+      <div class="admin-box" id="editPropertyBox">
+        <h3 data-i18n="adm_edit_title">Editar o Eliminar Propiedad Existente</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="propSelect" data-i18n="adm_select_prop">Seleccionar propiedad</label>
+            <select id="propSelect"><option value="prop-1796666457996">Venta de Finca en  Loma del Escobero, Envigado.</option><option value="prop-1796698451431">Loma de Los González | Espacios que inspiran, ubicación que enamora</option><option value="prop-1796699199252">Espacios generosos, elegancia y calidad de vida en Castropol, Medellín</option><option value="prop-1796699417137">APARTAMENTO EN SABANETA SECTOR LAS LOMITAS PARA VENTA</option><option value="prop-1796699607535">El Campestre | El Poblado, Medellín</option><option value="prop-1796699920366">CASA DE DOS NIVELES EN VENTA EN SAN ANTONIO DE PEREIRA, RIONEGRO</option><option value="prop-1796700192713">Coral Bay, vivir e invertir frente al mar</option></select>
+          </div>
+          <div class="field">
+            <label for="propTitleEs" data-i18n="adm_title_field">Título</label>
+            <input type="text" id="propTitleEs">
+          </div>
+          <div class="field">
+            <label for="propLocation" data-i18n="adm_location">Ubicación / Zona</label>
+            <input type="text" id="propLocation">
+          </div>
+          <div class="field">
+            <label for="propBadge">Etiqueta en foto</label>
+            <select id="propBadge">
+              <option value="Disponible">Disponible</option>
+              <option value="Destacada">Destacada</option>
+              <option value="Oportunidad">Oportunidad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propPriceCop" data-i18n="adm_price_cop">Precio (COP)</label>
+            <input type="number" id="propPriceCop" step="1000000">
+          </div>
+        </div>
+        <div class="admin-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label for="propPhotos" data-i18n="adm_edit_photos">Fotos de la propiedad (rutas, enlaces o datos separados por coma)</label>
+            <input type="text" id="propPhotos" placeholder="img/casa1.jpg, img/casa2.jpg">
+          </div>
+          <div class="field">
+            <label for="propPhotoFiles">O agregar/reemplazar desde tu PC</label>
+            <input type="file" id="propPhotoFiles" accept="image/*" multiple="">
+            <div id="editPropFilePreview" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
+          </div>
+        </div>
+        <div class="admin-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="propDescEs" data-i18n="adm_edit_desc">Descripción (Español)</label>
+            <textarea id="propDescEs" rows="2"></textarea>
+          </div>
+          <div class="field">
+            <label for="propDescEn">Descripción (English)</label>
+            <textarea id="propDescEn" rows="2" placeholder="Property description in English..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-gold" id="savePropBtn" data-i18n="adm_save_btn">Guardar cambios en propiedad</button>
+          <button type="button" class="btn btn-danger" id="deletePropBtn" data-i18n="adm_delete_btn">Eliminar propiedad</button>
+        </div>
+        <div class="admin-status" id="editPropStatus">Cambios guardados en la propiedad.</div>
+      </div>
+
+      <div class="admin-box" id="tabTextsBox">
+        <h3>Editar Textos de Cualquier Pestaña</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="tabSelect">Pestaña / Sección</label>
+            <select id="tabSelect">
+              <option value="inicio">Inicio (Portada)</option>
+              <option value="servicios">Servicios</option>
+              <option value="zonas">Zonas / Alianzas</option>
+              <option value="nosotros">Nosotros</option>
+              <option value="contacto">Contacto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tabHeadingInput">Título principal de la pestaña</label>
+            <input type="text" id="tabHeadingInput">
+          </div>
+          <div class="field">
+            <label for="tabSubInput">Subtítulo / Texto introductorio</label>
+            <input type="text" id="tabSubInput">
+          </div>
+        </div>
+        <div class="admin-grid" id="tabExtraFields"></div>
+        <button type="button" class="btn btn-gold" id="saveTabTextsBtn">Guardar textos de la pestaña</button>
+        <div class="admin-status" id="tabTextsStatus"></div>
+      </div>
+
+      <div class="admin-box" id="socialLinksBox">
+        <h3>Redes Sociales y Contador de Visitas</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="socialFbInput">Enlace Facebook</label>
+            <input type="url" id="socialFbInput" placeholder="https://www.facebook.com/...">
+          </div>
+          <div class="field">
+            <label for="socialIgInput">Enlace Instagram</label>
+            <input type="url" id="socialIgInput" placeholder="https://www.instagram.com/...">
+          </div>
+          <div class="field">
+            <label for="socialTtInput">Enlace TikTok</label>
+            <input type="url" id="socialTtInput" placeholder="https://www.tiktok.com/@...">
+          </div>
+          <div class="field">
+            <label for="socialLiInput">Enlace LinkedIn</label>
+            <input type="url" id="socialLiInput" placeholder="https://www.linkedin.com/...">
+          </div>
+          <div class="field">
+            <label for="socialYtInput">Enlace YouTube</label>
+            <input type="url" id="socialYtInput" placeholder="https://www.youtube.com/@...">
+          </div>
+          <div class="field">
+            <label for="visitBaseInput">Contador inicial de visitas</label>
+            <input type="number" id="visitBaseInput" min="0" step="1">
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" id="saveSocialBtn">Guardar redes y contador</button>
+        <div class="admin-status" id="socialLinksStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="inicio" class="hero">
+    <div id="heroMotionBg" class="hero-motion-layer motion-enabled" aria-hidden="true" style="background-image: none;"></div>
+    <div class="container">
+      <h1 id="heroTitle">Inmuebles con respaldo y estilo en <span>C &amp; J Real Estate</span></h1>
+      <p id="heroSubtitle">Asesoría inmobiliaria clara, rápida y cercana en Antioquia. Explora nuestras propiedades, convierte precios entre pesos y dólares y comparte cualquier ficha completa con un clic.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a href="#propiedades" class="btn btn-gold" data-i18n="cta_properties">Ver propiedades</a>
+        <a href="#contacto" class="btn" data-i18n="cta_contact">Hablar con asesoría</a>
+        <button type="button" class="btn" id="heroMotionToggle">Movimiento portada: ON</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="propiedades">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_properties">Propiedades Destacadas</h2>
+        <p data-i18n="sec_properties_sub">Haz clic en cualquier imagen para abrir la galería completa y compartir el enlace directo de la propiedad.</p>
+      </div>
+
+      <div class="currency-bar">
+        <div class="currency-controls">
+          <label for="currencyAmount" style="font-weight:600; color:var(--accent-gold-soft);" data-i18n="conv_label">Conversor COP ↔ USD:</label>
+          <input type="number" id="currencyAmount" value="650000000" min="0" step="1000000">
+          <select id="currencyDir" aria-label="Dirección de conversión">
+            <option value="COP_TO_USD">COP → USD</option>
+            <option value="USD_TO_COP">USD → COP</option>
+          </select>
+          <button type="button" class="btn" id="refreshRateBtn">Actualizar tasa</button>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
+          <div class="currency-result" id="currencyOutput">≈ $158,537 USD</div>
+          <div id="rateMetaInfo" style="font-size:0.78rem; color:var(--text-muted);">Tasa: 1 USD = $&nbsp;4.100 COP</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="propertyFilters" role="group" aria-label="Filtrar propiedades">
+        <button type="button" class="btn filter-btn active" data-filter="ALL">Todas</button>
+        <button type="button" class="btn filter-btn" data-filter="ENVIGADO">Envigado</button>
+        <button type="button" class="btn filter-btn" data-filter="SABANETA">Sabaneta</button>
+        <button type="button" class="btn filter-btn" data-filter="CAMPESTRE">Campestre</button>
+        <button type="button" class="btn filter-btn" data-filter="COMERCIAL">Comercial</button>
+      </div>
+
+      <div class="grid" id="propertiesGrid">
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796666457996')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="Venta de Finca en  Loma del Escobero, Envigado." onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">Venta de Finca en  Loma del Escobero, Envigado.</h3>
+              <p class="card-desc">Exclusiva propiedad campestre rodeada de naturaleza, ubicada en uno de los sectores más valorizados del sur del Valle de Aburrá.
+
+La finca Quehumbres se encuentra en la Vereda El Escobero, en el municipio de Envigado, una zona reconocida por su tranquilidad, paisajes naturales y cercanía a la ciudad. La propiedad combina privacidad, amplios espacios verdes y fácil acceso a servicios urbanos.
+
+Características del inmueble
+Área del lote: 4.633 m²
+Área construida: 240 m² aproximadamente
+Construcción adicional:
+Cuarto útil: 9 m²
+Bodega cubierta: 21,8 m²
+La casa campestre está diseñada en un solo nivel y se encuentra subdividida en dos unidades habitacionales (interiores 111 y 114), cada una con distribución independiente:
+Cada unidad cuenta con:
+Sala con salida a terraza cubierta
+Comedor
+Cocina integral equipada
+Zona de ropas
+Baño social
+2 alcobas, incluida alcoba principal con baño y vestier
+Acceso directo a jardines y zonas verdes
+Características constructivas
+La propiedad tiene un estilo rústico campestre, con una arquitectura cálida y funcional:
+Estructura en concreto aporticado
+Ventanería en aluminio con vidrio corredizo
+Pisos laminados y cerámicos
+Cocina con mesones en acero inoxidable
+Baños con cabinas en vidrio templado
+Amplia iluminación natural
+Techos en madera con teja de barro
+Además, cuenta con paneles solares en proceso de funcionamiento, lo que aporta eficiencia energética y sostenibilidad.
+Entorno y ubicación
+
+
+La finca se encuentra sobre la Loma del Escobero, uno de los corredores de mayor crecimiento residencial campestre del sur del Valle de Aburrá.
+
+El sector combina naturaleza, parcelaciones exclusivas y cercanía a servicios como:
+
+
+Centros educativos
+Restaurantes
+Supermercados
+Centros comerciales cercanos como City Plaza
+Acceso a transporte público e integrados al metro.
+
+La zona se caracteriza por su alta valorización y desarrollo inmobiliario, ideal para quienes buscan vivir o invertir en un entorno natural sin alejarse de la ciudad.
+
+
+Valor del predio - Finca 
+ $ 3.500.Millones de pesos 
+
+Proyección:
+
+Ideal para vivienda campestre
+Familia que busca tranquilidad y naturaleza
+Inversión inmobiliaria en zona de alta valorización
+Renta o subdivisión familiar.</p>
+              <div class="card-price">$&nbsp;3.500.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($853,659)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796666457996')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796666457996')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796666457996')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796698451431')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="Loma de Los González | Espacios que inspiran, ubicación que enamora" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">Loma de Los González | Espacios que inspiran, ubicación que enamora</h3>
+              <p class="card-desc">Un hogar diseñado para disfrutar de la amplitud, la privacidad y el confort. Totalmente reformado, con excelente iluminación natural y ventilación, ubicado en un edificio exclusivo con portería 24/7, cerca de la Loma de Los Balsos, Avenida 34 y el sector Alejandría, en El Poblado.
+
+Características: Área 230 m², segundo piso, sala y comedor independientes, amplio balcón tipo terraza cubierta con ventanal corredizo de piso a techo, piso en porcelanato gris tipo pizarra para exteriores, piso en madera natural de alta calidad en la zona social, 4 alcobas, vestier, clósets, biblioteca o estudio, cocina amplia, zona de ropas independiente, 2 parqueaderos dobles paralelos con capacidad para 4 vehículos, ascensor, portería 24/7, zonas verdes, edificio sin zonas comunes, año de construcción 2006.
+
+Administración: $2.150.000
+Predial: $2.000.000 anual
+Valor de venta: $1.600.000.000 COP</p>
+              <div class="card-price">$&nbsp;1.600.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($390,244)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796698451431')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796698451431')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796698451431')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796699199252')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="Espacios generosos, elegancia y calidad de vida en Castropol, Medellín" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">Espacios generosos, elegancia y calidad de vida en Castropol, Medellín</h3>
+              <p class="card-desc">Espacios generosos, elegancia y calidad de vida en Castropol, Medellín
+
+Descubre este amplio apartamento usado de 235 m², con espacios generosos, excelente iluminación natural y una distribución ideal para disfrutar de la comodidad y privacidad que buscas. Ubicado en Castropol, uno de los sectores más estratégicos y tradicionales de El Poblado, en el edificio Pasadena. Su ubicación privilegiada ofrece conexión inmediata con la Avenida El Poblado y Las Palmas, en un entorno residencial tranquilo, seguro y arborizado, a pocos minutos de Provenza, centros empresariales, centros comerciales, restaurantes y servicios.
+
+El apartamento cuenta con 4 amplias alcobas, 5 baños, balcón con vista panorámica a la ciudad, biblioteca o estudio, cocina integral, clósets y depósito. La unidad residencial ofrece portería y vigilancia las 24 horas, brindando tranquilidad y privacidad para toda la familia.
+
+Una excelente oportunidad para quienes desean vivir en una zona exclusiva de Medellín, con amplitud, comodidad y fácil acceso a los principales sectores de la ciudad.
+
+Valor de venta: $1.350.000.000 negociables.
+
+Administración mensual: $1.307.603.
+
+Predial anual: $8.342.225.
+
+Predial trimestral: $2.085.556.</p>
+              <div class="card-price">$&nbsp;1.350.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($329,268)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796699199252')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796699199252')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796699199252')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796699417137')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="APARTAMENTO EN SABANETA SECTOR LAS LOMITAS PARA VENTA" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">APARTAMENTO EN SABANETA SECTOR LAS LOMITAS PARA VENTA</h3>
+              <p class="card-desc">Ubicación: Sector Las Lomitas, Sabaneta
+Piso: 12
+Área: 82 m²
+Precio de venta: $580.000.000 negociables
+Administración: $519.172 mensuales
+Predial: Pendiente por confirmar
+
+Apartamento amplio, iluminado y con excelente ventilación, ubicado en el piso 12 del edificio Alaia Mantra, con balcón amplio y agradable vista hacia las montañas.
+
+Cuenta con sala-comedor, cocina integral moderna con barra americana en mármol, zona de ropas, calentador a gas, puerta de seguridad, 2 alcobas amplias, 2 baños, 2 clósets, alcoba principal con vestier, balcón amplio y pisos en mármol y madera laminada.
+
+Incluye parqueadero privado sencillo para un vehículo.
+
+Zonas comunes: piscina, gimnasio, salón social, turco y portería 24/7. Las zonas comunes están ubicadas en el piso 26.
+
+Excelente ubicación, cerca de la Ruta del Metro y aproximadamente a 10 minutos del Parque de Sabaneta y Aves María.
+
+Situación jurídica: propiedad libre de gravámenes, según información suministrada por la propietaria.
+
+Cuota extraordinaria:
+
+ $262.622 mensuales, con 3 cuotas pendientes hasta diciembre. Posteriormente esta cuota extraordinaria finaliza.
+
+Venta: $580.000.000 negociables.
+
+Valor predial : pendiente</p>
+              <div class="card-price">$&nbsp;580.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($141,463)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796699417137')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796699417137')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796699417137')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796699607535')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="El Campestre | El Poblado, Medellín" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">El Campestre | El Poblado, Medellín</h3>
+              <p class="card-desc">Vive en un espacio exclusivo donde la amplitud, la privacidad y la ubicación se combinan para ofrecer una experiencia residencial de alto nivel.
+
+Espectacular penthouse dúplex de 314 m 2, ubicado en la reconocida unidad residencial Praderas del Campestre, justo frente al Club Campestre, en uno de los sectores más exclusivos y valorados de Medellín.
+
+Su diseño de doble altura, amplios espacios y excelente iluminación 
+
+Características del inmueble
+
+Área construida de 314 m².
+
+Distribución dúplex con doble altura.
+
+Tres o más habitaciones amplias.
+
+Habitación principal tipo suite con vestidor, baño privado y terraza de 40 m².
+
+Amplia sala y comedor.
+
+Cocina integral.
+
+Habitación de servicio con baño privado.
+
+Dos parqueaderos independientes de aproximadamente 20 m 2 cada uno.
+
+Excelente iluminación y ventilación natural.
+
+Características de la unidad residencial
+
+Unidad cerrada con portería y vigilancia las 24 horas, zonas verdes y entorno residencial exclusivo.
+
+Ubicación
+
+Frente al Club Campestre, con fácil acceso a El Poblado, centros comerciales, instituciones educativas, clínicas y principales vías de conexión del sur de Medellín.
+
+Una propiedad que combina ubicación estratégica, amplitud y potencial de valorización, ideal para vivienda familiar o inversión patrimonial.
+
+Precio de venta: $2.200.000.000 COP
+
+Precio negociable.
+
+Se recibe inmueble como parte de pago hasta por el 50 % del valor, sujeto a evaluación y condiciones de negociación, en Antioquia.</p>
+              <div class="card-price">$&nbsp;2.200.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($536,585)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796699607535')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796699607535')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796699607535')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796699920366')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="CASA DE DOS NIVELES EN VENTA EN SAN ANTONIO DE PEREIRA, RIONEGRO" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Envigado, Antioquia</div>
+              <h3 class="card-title">CASA DE DOS NIVELES EN VENTA EN SAN ANTONIO DE PEREIRA, RIONEGRO</h3>
+              <p class="card-desc">Precio de venta: $810.000.000 negociables
+
+Excelente oportunidad de inversión en San Antonio de Pereira, Rionegro, uno de los sectores más atractivos y de mayor valorización del Oriente Antioqueño. Esta acogedora casa de dos niveles, con 148 m 2 construidos, ofrece espacios cómodos y funcionales en un entorno residencial tranquilo, seguro y con excelente conectividad.
+
+Características del inmueble
+
+Área construida de 148 m², área total de 148 m², dos niveles, sala comedor amplia, 3 alcobas, 3 baños, 3 clósets, cocina funcional, zona de ropas, patio, jardín y antejardín, cuarto útil, garaje sencillo con control remoto, ventanales con vitrales de colores y pisos en cerámica.
+
+Características de la unidad y costos
+
+Estrato 5, unidad residencial con vigilancia las 24 horas, administración de $140.000 mensuales e impuesto predial de $1.200.000 anuales.
+
+Ubicación y entorno
+
+San Antonio de Pereira es uno de los sectores residenciales más reconocidos de Rionegro por su ambiente tranquilo, oferta gastronómica y cercanía a servicios comerciales. La propiedad cuenta con fácil acceso a supermercados, restaurantes, establecimientos comerciales, instituciones educativas y servicios complementarios. Además, se encuentra a pocos minutos del centro de Rionegro y tiene conexión vial hacia Medellín y otros municipios del Oriente Antioqueño.
+
+Una propiedad que combina ubicación, amplitud y potencial de valorización.</p>
+              <div class="card-price">$&nbsp;810.000.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($197,561)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796699920366')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796699920366')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796699920366')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('prop-1796700192713')">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E" alt="Coral Bay, vivir e invertir frente al mar" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E';">
+              <span class="photo-count">📷 1</span>
+              <span class="status-badge">Disponible</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">Emiratos Arabes</div>
+              <h3 class="card-title">Coral Bay, vivir e invertir frente al mar</h3>
+              <p class="card-desc">Coral Bay está en Ras Al Khaimah, en Emiratos Árabes Unidos, a una hora y media de Dubái.
+
+Son viviendas totalmente amobladas, con playa privada, club náutico y servicios de hotel cinco estrellas.
+
+Precio desde USD 150.000, que equivalen a unos 550.875 dírhams o 528.468.000 pesos colombianos, según la tasa del 5 de diciembre de 2026.
+
+La forma de pago es sencilla: la mitad durante la construcción y la otra mitad hasta 3 años después de la entrega.</p>
+              <div class="card-price">$&nbsp;528.468.000 <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">($128,895)</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('prop-1796700192713')">Ver galería</button>
+                <button type="button" class="btn" onclick="editPropertyById('prop-1796700192713')">Editar</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('prop-1796700192713')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      <form class="lead-form-box" id="galleryLeadForm" style="margin-top:28px;">
+        <h3>Déjanos tus datos para asesorarte con la galería</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">Cuéntanos qué tipo de inmueble buscas (apartamento, casa, local, lote o finca campestre) y te contactamos.</p>
+        <div class="lead-grid">
+          <div class="field">
+            <label for="galleryLeadName">Nombre completo</label>
+            <input type="text" id="galleryLeadName" required="" placeholder="Tu nombre">
+          </div>
+          <div class="field">
+            <label for="galleryLeadPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="galleryLeadPhone" required="" placeholder="Ej: 300 123 4567">
+          </div>
+          <div class="field">
+            <label for="galleryLeadEmail">Correo electrónico</label>
+            <input type="email" id="galleryLeadEmail" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="field">
+            <label for="galleryLeadZone">Zona o propiedad de interés</label>
+            <input type="text" id="galleryLeadZone" placeholder="Ej: Envigado, Sabaneta, Campestre...">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="galleryLeadMsg">Comentarios o presupuesto aproximado</label>
+          <textarea id="galleryLeadMsg" rows="2" placeholder="Cuéntanos qué buscas o qué duda tienes..."></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="submit" class="btn btn-gold" id="galleryLeadSubmitBtn">Enviar datos por WhatsApp</button>
+          <button type="button" class="btn" id="galleryLeadCopyBtn">Copiar datos</button>
+        </div>
+        <div class="lead-status" id="galleryLeadStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_services">Servicios</h2>
+        <p data-i18n="sec_services_sub">Acompañamiento integral para propietarios, compradores e inversionistas.</p>
+      </div>
+      <div class="grid">
+        <div class="info-card">
+          <h3 data-i18n="srv1_title">Venta Ágil y Segura</h3>
+          <p data-i18n="srv1_desc">Promoción estratégica, fotografía de calidad y acompañamiento legal para vender con tranquilidad.</p>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="srv2_title">Asesoría de Inversión</h3>
+          <p data-i18n="srv2_desc">Análisis de rentabilidad, ubicación y proyección en zonas residenciales, comerciales y campestres.</p>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="srv3_title">Atención Personalizada</h3>
+          <p data-i18n="srv3_desc">Seguimiento directo de principio a fin, con fichas compartibles listas para enviar a tus clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zonas-alianzas">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_zones">Zonas y Alianzas</h2>
+        <p data-i18n="sec_zones_sub">Presencia en corredores clave y red de aliados inmobiliarios y jurídicos.</p>
+      </div>
+      <div class="grid">
+        <div class="info-card">
+          <h3 data-i18n="zn1_title">Envigado &amp; Loma El Escobero</h3>
+          <p data-i18n="zn1_desc">Apartamentos, locales comerciales, dúplex y fincas campestres con alta valorización y conectividad.</p>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="zn2_title">Sabaneta e Itagüí</h3>
+          <p data-i18n="zn2_desc">Opciones residenciales y comerciales dinámicas con excelente acceso a transporte y servicios.</p>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="zn3_title">Alianzas Estratégicas</h3>
+          <p data-i18n="zn3_desc">Trabajo coordinado con colegas, notaría y asesores para cerrar operaciones claras y confiables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_about">Nosotros</h2>
+      </div>
+      <div class="info-card">
+        <p id="aboutText">En <strong>C &amp; J Real Estate</strong> combinamos criterio visual, transparencia y acompañamiento humano para conectar personas con el inmueble ideal o lograr una venta segura y bien respaldada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_contact">Contacto</h2>
+      </div>
+      <div class="sister-card">
+        <div style="flex:1; min-width:260px;">
+          <p data-i18n="contact_badge" style="font-size:0.82rem; text-transform:uppercase; letter-spacing:1px; color:var(--accent-gold); font-weight:700;">Atención Directa</p>
+          <h3 id="sisterName" style="font-size:1.4rem; margin:4px 0;">Ana Cristina Calle</h3>
+          <p id="sisterRole" style="color:var(--text-muted); margin-bottom:12px;">Asesora Comercial &amp; Coordinación de Inmuebles — C &amp; J Real Estate</p>
+          <ul id="contactDetailsList" style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:0.95rem; color:var(--text-main);">
+            <li><strong style="color:var(--accent-gold-soft);">Tel / WhatsApp:</strong> <a id="sisterPhoneDisplay" href="tel:+573234394308" style="color:var(--accent-gold-soft); font-weight:600;">+57 323 439 4308</a></li>
+            <li><strong style="color:var(--accent-gold-soft);">Email:</strong> <a id="contactEmailDisplay" href="mailto:cyjrealestate2024@gmail.com" style="text-decoration:underline; text-underline-offset:3px;">cyjrealestate2024@gmail.com</a></li>
+            <li id="contactLocationDisplay"><strong style="color:var(--accent-gold-soft);">Ubicación:</strong> Medellín — El Poblado, Colombia</li>
+            <li id="contactHoursWeekDisplay" style="color:var(--text-muted);">Lunes a viernes: 8:00 a. m. – 12:00 p. m. · 2:00 p. m. – 6:00 p. m.</li>
+            <li id="contactHoursSatDisplay" style="color:var(--text-muted);">Sábados: 8:00 a. m. – 1:00 p. m.</li>
+          </ul>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a id="sisterWaLink" href="https://wa.me/573234394308" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="wa_btn">Escribir por WhatsApp</a>
+          <a id="sisterCallLink" href="tel:+573234394308" class="btn" data-i18n="call_btn">Llamar ahora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap" style="flex-direction:column; align-items:stretch; gap:18px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:14px;">
+        <div class="social-links" aria-label="Redes sociales de C &amp; J Real Estate">
+          <a id="socialFbLink" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V22h3.3z"></path></svg>
+            <span>Facebook</span>
+          </a>
+          <a id="socialIgLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+            <span>Instagram</span>
+          </a>
+          <a id="socialTtLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"></path></svg>
+            <span>TikTok</span>
+          </a>
+          <a id="socialLiLink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"></path></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a id="socialYtLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.54 15.57V8.43L15.82 12l-6.28 3.57z"></path></svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+        <div id="visitCounter" style="font-weight:600; color:var(--accent-gold-soft);">Visitas al sitio: 1</div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <span>© 2026 C &amp; J Real Estate. <span data-i18n="footer_rights">Todos los derechos reservados.</span></span>
+          <button type="button" class="privacy-trigger" id="openPrivacyBtn" data-i18n="privacy_btn">Política de privacidad</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a id="floatingWa" href="https://wa.me/573234394308" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp C &amp; J Real Estate">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.96 1.02 1.06-3.86-.27-.44A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.04c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71 0 1.6 1.17 3.15 1.33 3.36.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.37z"></path>
+    </svg>
+  </a>
+
+  <div id="adminPinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminPinModalTitle">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-top">
+        <h3 id="adminPinModalTitle" style="font-size:1.25rem; color:var(--accent-gold-soft);">Acceso a Administración</h3>
+        <button type="button" class="btn" id="closePinModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">Ingresa tu PIN de seguridad para abrir el panel de administración y evitar cambios externos.</p>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="adminPinInput">PIN de acceso</label>
+        <input type="password" id="adminPinInput" placeholder="Ingresa tu PIN" autocomplete="off">
+      </div>
+      <div id="adminPinError" style="color:#fca5a5; font-size:0.85rem; min-height:20px; margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn" id="cancelPinBtn">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="confirmPinBtn">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="propertyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <span id="modalLoc" style="font-size:0.82rem; color:var(--accent-gold); font-weight:600;">Envigado, Antioquia</span>
+          <h3 id="modalTitle" style="font-size:1.35rem; color:#fff;">Venta de Finca en  Loma del Escobero, Envigado.</h3>
+        </div>
+        <button type="button" class="btn" id="closeModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-stage">
+        <img id="modalImg" src="" alt="" class="motion-enabled">
+        <span class="watermark">C &amp; J Real Estate</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <button type="button" class="btn" id="prevPhotoBtn">← Anterior</button>
+        <span id="photoCounter" style="font-size:0.88rem; color:var(--text-muted);">1 / 22</span>
+        <button type="button" class="btn" id="modalMotionBtn">Modo video (movimiento): ON</button>
+        <button type="button" class="btn" id="nextPhotoBtn">Siguiente →</button>
+      </div>
+
+      <div class="thumbs" id="modalThumbs"><img src="" class="active" onclick="selectModalPhoto(0)" alt="Miniatura 1"><img src="" class="" onclick="selectModalPhoto(1)" alt="Miniatura 2"><img src="" class="" onclick="selectModalPhoto(2)" alt="Miniatura 3"><img src="" class="" onclick="selectModalPhoto(3)" alt="Miniatura 4"><img src="" class="" onclick="selectModalPhoto(4)" alt="Miniatura 5"><img src="" class="" onclick="selectModalPhoto(5)" alt="Miniatura 6"><img src="" class="" onclick="selectModalPhoto(6)" alt="Miniatura 7"><img src="" class="" onclick="selectModalPhoto(7)" alt="Miniatura 8"><img src="" class="" onclick="selectModalPhoto(8)" alt="Miniatura 9"><img src="" class="" onclick="selectModalPhoto(9)" alt="Miniatura 10"><img src="" class="" onclick="selectModalPhoto(10)" alt="Miniatura 11"><img src="" class="" onclick="selectModalPhoto(11)" alt="Miniatura 12"><img src="" class="" onclick="selectModalPhoto(12)" alt="Miniatura 13"><img src="" class="" onclick="selectModalPhoto(13)" alt="Miniatura 14"><img src="" class="" onclick="selectModalPhoto(14)" alt="Miniatura 15"><img src="" class="" onclick="selectModalPhoto(15)" alt="Miniatura 16"><img src="" class="" onclick="selectModalPhoto(16)" alt="Miniatura 17"><img src="" class="" onclick="selectModalPhoto(17)" alt="Miniatura 18"><img src="" class="" onclick="selectModalPhoto(18)" alt="Miniatura 19"><img src="" class="" onclick="selectModalPhoto(19)" alt="Miniatura 20"><img src="" class="" onclick="selectModalPhoto(20)" alt="Miniatura 21"><img src="" class="" onclick="selectModalPhoto(21)" alt="Miniatura 22"></div>
+
+      <p id="modalPrice" style="font-size:1.15rem; font-weight:700; color:var(--accent-gold-soft); margin-bottom:8px;">$&nbsp;3.500.000.000</p>
+      <p id="modalDesc" style="color:var(--text-muted); margin-bottom:16px;">Exclusiva propiedad campestre rodeada de naturaleza, ubicada en uno de los sectores más valorizados del sur del Valle de Aburrá.
+
+La finca Quehumbres se encuentra en la Vereda El Escobero, en el municipio de Envigado, una zona reconocida por su tranquilidad, paisajes naturales y cercanía a la ciudad. La propiedad combina privacidad, amplios espacios verdes y fácil acceso a servicios urbanos.
+
+Características del inmueble
+Área del lote: 4.633 m²
+Área construida: 240 m² aproximadamente
+Construcción adicional:
+Cuarto útil: 9 m²
+Bodega cubierta: 21,8 m²
+La casa campestre está diseñada en un solo nivel y se encuentra subdividida en dos unidades habitacionales (interiores 111 y 114), cada una con distribución independiente:
+Cada unidad cuenta con:
+Sala con salida a terraza cubierta
+Comedor
+Cocina integral equipada
+Zona de ropas
+Baño social
+2 alcobas, incluida alcoba principal con baño y vestier
+Acceso directo a jardines y zonas verdes
+Características constructivas
+La propiedad tiene un estilo rústico campestre, con una arquitectura cálida y funcional:
+Estructura en concreto aporticado
+Ventanería en aluminio con vidrio corredizo
+Pisos laminados y cerámicos
+Cocina con mesones en acero inoxidable
+Baños con cabinas en vidrio templado
+Amplia iluminación natural
+Techos en madera con teja de barro
+Además, cuenta con paneles solares en proceso de funcionamiento, lo que aporta eficiencia energética y sostenibilidad.
+Entorno y ubicación
+
+
+La finca se encuentra sobre la Loma del Escobero, uno de los corredores de mayor crecimiento residencial campestre del sur del Valle de Aburrá.
+
+El sector combina naturaleza, parcelaciones exclusivas y cercanía a servicios como:
+
+
+Centros educativos
+Restaurantes
+Supermercados
+Centros comerciales cercanos como City Plaza
+Acceso a transporte público e integrados al metro.
+
+La zona se caracteriza por su alta valorización y desarrollo inmobiliario, ideal para quienes buscan vivir o invertir en un entorno natural sin alejarse de la ciudad.
+
+
+Valor del predio - Finca 
+ $ 3.500.Millones de pesos 
+
+Proyección:
+
+Ideal para vivienda campestre
+Familia que busca tranquilidad y naturaleza
+Inversión inmobiliaria en zona de alta valorización
+Renta o subdivisión familiar.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-gold" id="shareWaBtn">Compartir por WhatsApp</button>
+        <button type="button" class="btn" id="copyLinkBtn">Copiar enlace de la propiedad</button>
+        <button type="button" class="btn" id="copyEmailInviteBtn">Copiar texto para correo</button>
+      </div>
+
+      <form class="lead-form-box" id="modalLeadForm">
+        <h4>¿Te interesa esta propiedad? Déjanos tus datos</h4>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Te enviaremos información completa o agendaremos una visita con asesoría directa.</p>
+        <div class="lead-grid">
+          <div class="field">
+            <label for="modalLeadName">Nombre completo</label>
+            <input type="text" id="modalLeadName" required="" placeholder="Tu nombre">
+          </div>
+          <div class="field">
+            <label for="modalLeadPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="modalLeadPhone" required="" placeholder="Ej: 300 123 4567">
+          </div>
+          <div class="field">
+            <label for="modalLeadEmail">Correo electrónico</label>
+            <input type="email" id="modalLeadEmail" placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="modalLeadMsg">Mensaje o inquietud</label>
+          <textarea id="modalLeadMsg" rows="2" placeholder="Ej: Quiero conocer disponibilidad, agendar visita o pedir más fotos..."></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="submit" class="btn btn-gold" id="modalLeadSubmitBtn">Enviar interés por WhatsApp</button>
+          <button type="button" class="btn" id="modalLeadCopyBtn">Copiar resumen</button>
+        </div>
+        <div class="lead-status" id="modalLeadStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-top">
+        <h3 id="privacyModalTitle" style="font-size:1.35rem; color:var(--accent-gold-soft);" data-i18n="privacy_modal_title">Política de privacidad</h3>
+        <button type="button" class="btn" id="closePrivacyBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="privacy-body" id="privacyBodyContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {"lang": "es", "a11y": {"highContrast": false, "fontScale": "normal", "highlightLinks": false}, "rateCopPerUsd": 4100, "rateSource": "manual", "rateLastUpdated": "2026-12-06", "visitBaseCount": 1, "socials": {"facebook": "https://www.facebook.com/", "instagram": "https://www.instagram.com/", "tiktok": "https://www.tiktok.com/", "linkedin": "https://www.linkedin.com/", "youtube": "https://www.youtube.com/"}, "heroCover": "", "heroMotionEnabled": true, "modalMotionEnabled": true, "activeFilter": "ALL", "contact": {"name": "Ana Cristina Calle", "roleEs": "Asesora Comercial & Coordinación de Inmuebles — C & J Real Estate", "roleEn": "Commercial Advisor & Property Coordination — C & J Real Estate", "phoneDisplay": "+57 323 439 4308", "phoneHref": "tel:+573234394308", "waHref": "https://wa.me/573234394308", "email": "cyjrealestate2024@gmail.com", "locationEs": "Medellín — El Poblado, Colombia", "locationEn": "Medellín — El Poblado, Colombia", "hoursWeekEs": "Lunes a viernes: 8:00 a. m. – 12:00 p. m. · 2:00 p. m. – 6:00 p. m.", "hoursWeekEn": "Monday to Friday: 8:00 a.m. – 12:00 p.m. · 2:00 p.m. – 6:00 p.m.", "hoursSatEs": "Sábados: 8:00 a. m. – 1:00 p. m.", "hoursSatEn": "Saturdays: 8:00 a.m. – 1:00 p.m."}, "properties": [{"id": "prop-1796666457996", "titleEs": "Venta de Finca en  Loma del Escobero, Envigado.", "titleEn": "Venta de Finca en  Loma del Escobero, Envigado.", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 3500000000, "descEs": "Exclusiva propiedad campestre rodeada de naturaleza, ubicada en uno de los sectores más valorizados del sur del Valle de Aburrá.\n\nLa finca Quehumbres se encuentra en la Vereda El Escobero, en el municipio de Envigado, una zona reconocida por su tranquilidad, paisajes naturales y cercanía a la ciudad. La propiedad combina privacidad, amplios espacios verdes y fácil acceso a servicios urbanos.\n\nCaracterísticas del inmueble\nÁrea del lote: 4.633 m²\nÁrea construida: 240 m² aproximadamente\nConstrucción adicional:\nCuarto útil: 9 m²\nBodega cubierta: 21,8 m²\nLa casa campestre está diseñada en un solo nivel y se encuentra subdividida en dos unidades habitacionales (interiores 111 y 114), cada una con distribución independiente:\nCada unidad cuenta con:\nSala con salida a terraza cubierta\nComedor\nCocina integral equipada\nZona de ropas\nBaño social\n2 alcobas, incluida alcoba principal con baño y vestier\nAcceso directo a jardines y zonas verdes\nCaracterísticas constructivas\nLa propiedad tiene un estilo rústico campestre, con una arquitectura cálida y funcional:\nEstructura en concreto aporticado\nVentanería en aluminio con vidrio corredizo\nPisos laminados y cerámicos\nCocina con mesones en acero inoxidable\nBaños con cabinas en vidrio templado\nAmplia iluminación natural\nTechos en madera con teja de barro\nAdemás, cuenta con paneles solares en proceso de funcionamiento, lo que aporta eficiencia energética y sostenibilidad.\nEntorno y ubicación\n\n\nLa finca se encuentra sobre la Loma del Escobero, uno de los corredores de mayor crecimiento residencial campestre del sur del Valle de Aburrá.\n\nEl sector combina naturaleza, parcelaciones exclusivas y cercanía a servicios como:\n\n\nCentros educativos\nRestaurantes\nSupermercados\nCentros comerciales cercanos como City Plaza\nAcceso a transporte público e integrados al metro.\n\nLa zona se caracteriza por su alta valorización y desarrollo inmobiliario, ideal para quienes buscan vivir o invertir en un entorno natural sin alejarse de la ciudad.\n\n\nValor del predio - Finca \n $ 3.500.Millones de pesos \n\nProyección:\n\nIdeal para vivienda campestre\nFamilia que busca tranquilidad y naturaleza\nInversión inmobiliaria en zona de alta valorización\nRenta o subdivisión familiar.", "descEn": "Estate for Sale in Loma del Escobero, Envigado.\n\nAn exclusive country property surrounded by nature, located in one of the most highly valued areas in the southern Aburrá Valley.\n\nThe \"Quehumbres\" estate is situated in the El Escobero district of the municipality of Envigado—an area renowned for its tranquility, natural landscapes, and proximity to the city. The property offers a perfect blend of privacy, expansive green spaces, and easy access to urban amenities.\n\nProperty Specifications\nLot area: 4,633 m²\nBuilt area: Approximately 240 m²\nAdditional structures:\nUtility room: 9 m²\nCovered storage/warehouse: 21.8 m²\nThe country house is designed on a single level and is divided into two separate residential units (units 111 and 114), each with its own independent layout.\nEach unit features:\nLiving room with access to a covered terrace\nDining area\nFully equipped kitchen\nLaundry/utility area\nGuest bathroom\n2 bedrooms, including a master bedroom with an en-suite bathroom and a walk-in closet\nDirect access to gardens and green areas\nConstruction Features\nThe property boasts a rustic, country-style aesthetic, characterized by a warm and functional architectural design:\nReinforced concrete frame structure\nAluminum-framed windows with sliding glass panels\nLaminate and ceramic flooring\nKitchen with stainless steel countertops\nBathrooms with tempered glass shower enclosures\nAbundant natural light\nWooden ceilings with clay tile roofing\nAdditionally, the property is equipped with solar panels (currently being brought into operation), contributing to energy efficiency and sustainability.\nSetting and Location\n\nThe estate is located on Loma del Escobero, one of the fastest-growing corridors for residential country living in the southern Aburrá Valley. The area combines nature and exclusive residential plots with proximity to various amenities, including:\n\nEducational institutions\nRestaurants\nSupermarkets\nNearby shopping centers, such as City Plaza\nAccess to public transportation and connections to the metro system.\n\nThe area is characterized by significant appreciation in value and ongoing real estate development—an ideal choice for those looking to live in or invest in a natural setting without being far from the city.\n\nProperty Value (Estate/Finca):\n$3.5 billion COP (3,500 million pesos)\n\nPotential Uses:\n\nIdeal for a country-style residence\nPerfect for a family seeking tranquility and a connection to nature\nA real estate investment in an area with high appreciation potential\nSuitable for rental income or subdivision for family use.", "photos": []}, {"id": "prop-1796698451431", "titleEs": "Loma de Los González | Espacios que inspiran, ubicación que enamora", "titleEn": "Loma de Los González | Espacios que inspiran, ubicación que enamora", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 1600000000, "descEs": "Un hogar diseñado para disfrutar de la amplitud, la privacidad y el confort. Totalmente reformado, con excelente iluminación natural y ventilación, ubicado en un edificio exclusivo con portería 24/7, cerca de la Loma de Los Balsos, Avenida 34 y el sector Alejandría, en El Poblado.\n\nCaracterísticas: Área 230 m², segundo piso, sala y comedor independientes, amplio balcón tipo terraza cubierta con ventanal corredizo de piso a techo, piso en porcelanato gris tipo pizarra para exteriores, piso en madera natural de alta calidad en la zona social, 4 alcobas, vestier, clósets, biblioteca o estudio, cocina amplia, zona de ropas independiente, 2 parqueaderos dobles paralelos con capacidad para 4 vehículos, ascensor, portería 24/7, zonas verdes, edificio sin zonas comunes, año de construcción 2006.\n\nAdministración: $2.150.000\nPredial: $2.000.000 anual\nValor de venta: $1.600.000.000 COP", "descEn": "A home designed for enjoying spaciousness, privacy, and comfort. Fully renovated and featuring excellent natural light and ventilation, it is located in an exclusive building with 24/7 concierge service, near Loma de Los Balsos, Avenida 34, and the Alejandría area in El Poblado.\n\nFeatures: 230 m² area, second floor, separate living and dining rooms, a large covered terrace-style balcony with floor-to-ceiling sliding glass doors, slate-look gray porcelain tile flooring (outdoor style) on the terrace, high-quality natural wood flooring in the social areas, 4 bedrooms, walk-in closets, built-in closets, a library or study, a spacious kitchen, a separate laundry/utility area, 2 double parallel parking spaces (accommodating 4 vehicles in total), an elevator, 24/7 concierge, and green areas. The building does not have shared common amenities (such as a pool or gym). Year of construction: 2006.\n\nMonthly maintenance fee (HOA): $2,150,000 COP\nAnnual property tax: $2,000,000 COP\nSale price: $1,600,000,000 COP", "photos": []}, {"id": "prop-1796699199252", "titleEs": "Espacios generosos, elegancia y calidad de vida en Castropol, Medellín", "titleEn": "Espacios generosos, elegancia y calidad de vida en Castropol, Medellín", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 1350000000, "descEs": "Espacios generosos, elegancia y calidad de vida en Castropol, Medellín\n\nDescubre este amplio apartamento usado de 235 m², con espacios generosos, excelente iluminación natural y una distribución ideal para disfrutar de la comodidad y privacidad que buscas. Ubicado en Castropol, uno de los sectores más estratégicos y tradicionales de El Poblado, en el edificio Pasadena. Su ubicación privilegiada ofrece conexión inmediata con la Avenida El Poblado y Las Palmas, en un entorno residencial tranquilo, seguro y arborizado, a pocos minutos de Provenza, centros empresariales, centros comerciales, restaurantes y servicios.\n\nEl apartamento cuenta con 4 amplias alcobas, 5 baños, balcón con vista panorámica a la ciudad, biblioteca o estudio, cocina integral, clósets y depósito. La unidad residencial ofrece portería y vigilancia las 24 horas, brindando tranquilidad y privacidad para toda la familia.\n\nUna excelente oportunidad para quienes desean vivir en una zona exclusiva de Medellín, con amplitud, comodidad y fácil acceso a los principales sectores de la ciudad.\n\nValor de venta: $1.350.000.000 negociables.\n\nAdministración mensual: $1.307.603.\n\nPredial anual: $8.342.225.\n\nPredial trimestral: $2.085.556.", "descEn": "Generous spaces, elegance, and quality of life in Castropol, Medellín\n\nDiscover this spacious, pre-owned 235 m² apartment, featuring generous living areas, excellent natural light, and an ideal layout designed for the comfort and privacy you seek. It is located in the Pasadena building in Castropol—one of the most strategic and well-established neighborhoods in El Poblado. Its privileged location offers immediate access to Avenida El Poblado and Las Palmas, situated within a quiet, secure, and leafy residential environment, just minutes away from Provenza, business hubs, shopping malls, restaurants, and various services.\n\nThe apartment includes 4 large bedrooms, 5 bathrooms, a balcony with a panoramic city view, a library or study, a fully equipped kitchen, ample closet space, and a storage unit. The residential complex provides 24-hour concierge and security services, ensuring peace of mind and privacy for the entire family.\n\nAn excellent opportunity for those looking to live in an exclusive area of ​​Medellín, offering spaciousness, comfort, and easy access to the city’s key districts.\n\nSale price: $1,350,000,000 (negotiable).\n\nMonthly HOA/management fee: $1,307,603.\n\nAnnual property tax: $8,342,225.\n\nQuarterly property tax: $2,085,556.", "photos": []}, {"id": "prop-1796699417137", "titleEs": "APARTAMENTO EN SABANETA SECTOR LAS LOMITAS PARA VENTA", "titleEn": "APARTAMENTO EN SABANETA SECTOR LAS LOMITAS PARA VENTA", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 580000000, "descEs": "Ubicación: Sector Las Lomitas, Sabaneta\nPiso: 12\nÁrea: 82 m²\nPrecio de venta: $580.000.000 negociables\nAdministración: $519.172 mensuales\nPredial: Pendiente por confirmar\n\nApartamento amplio, iluminado y con excelente ventilación, ubicado en el piso 12 del edificio Alaia Mantra, con balcón amplio y agradable vista hacia las montañas.\n\nCuenta con sala-comedor, cocina integral moderna con barra americana en mármol, zona de ropas, calentador a gas, puerta de seguridad, 2 alcobas amplias, 2 baños, 2 clósets, alcoba principal con vestier, balcón amplio y pisos en mármol y madera laminada.\n\nIncluye parqueadero privado sencillo para un vehículo.\n\nZonas comunes: piscina, gimnasio, salón social, turco y portería 24/7. Las zonas comunes están ubicadas en el piso 26.\n\nExcelente ubicación, cerca de la Ruta del Metro y aproximadamente a 10 minutos del Parque de Sabaneta y Aves María.\n\nSituación jurídica: propiedad libre de gravámenes, según información suministrada por la propietaria.\n\nCuota extraordinaria:\n\n $262.622 mensuales, con 3 cuotas pendientes hasta diciembre. Posteriormente esta cuota extraordinaria finaliza.\n\nVenta: $580.000.000 negociables.\n\nValor predial : pendiente", "descEn": "Location: Las Lomitas sector, Sabaneta\nFloor: 12\nArea: 82 m²\nSale price: $580,000,000 (negotiable)\nMonthly maintenance fee (HOA): $519,172\nProperty tax: To be confirmed\n\nSpacious, bright apartment with excellent ventilation, located on the 12th floor of the Alaia Mantra building. It features a large balcony with a pleasant view of the mountains.\n\nThe unit includes a living-dining area, a modern kitchen with a marble breakfast bar, a laundry area, a gas water heater, and a security door. It has 2 spacious bedrooms, 2 bathrooms, and 2 closets; the master bedroom includes a walk-in closet. The apartment features marble and laminate wood flooring.\n\nIncludes one private parking space.\n\nCommon areas: Swimming pool, gym, social lounge, Turkish bath, and 24/7 concierge/security. The common areas are located on the 26th floor.\n\nExcellent location, near the Metro route and approximately 10 minutes from Sabaneta Park and the Aves María shopping center.\n\nLegal status: The property is free of liens or encumbrances, according to information provided by the owner.\n\nExtraordinary assessment (special levy):\n\n$262,622 per month, with 3 installments remaining until December. This special levy will conclude thereafter.\n\nSale price: $580,000,000 (negotiable).\n\nProperty tax amount: To be confirmed.", "photos": []}, {"id": "prop-1796699607535", "titleEs": "El Campestre | El Poblado, Medellín", "titleEn": "El Campestre | El Poblado, Medellín", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 2200000000, "descEs": "Vive en un espacio exclusivo donde la amplitud, la privacidad y la ubicación se combinan para ofrecer una experiencia residencial de alto nivel.\n\nEspectacular penthouse dúplex de 314 m 2, ubicado en la reconocida unidad residencial Praderas del Campestre, justo frente al Club Campestre, en uno de los sectores más exclusivos y valorados de Medellín.\n\nSu diseño de doble altura, amplios espacios y excelente iluminación \n\nCaracterísticas del inmueble\n\nÁrea construida de 314 m².\n\nDistribución dúplex con doble altura.\n\nTres o más habitaciones amplias.\n\nHabitación principal tipo suite con vestidor, baño privado y terraza de 40 m².\n\nAmplia sala y comedor.\n\nCocina integral.\n\nHabitación de servicio con baño privado.\n\nDos parqueaderos independientes de aproximadamente 20 m 2 cada uno.\n\nExcelente iluminación y ventilación natural.\n\nCaracterísticas de la unidad residencial\n\nUnidad cerrada con portería y vigilancia las 24 horas, zonas verdes y entorno residencial exclusivo.\n\nUbicación\n\nFrente al Club Campestre, con fácil acceso a El Poblado, centros comerciales, instituciones educativas, clínicas y principales vías de conexión del sur de Medellín.\n\nUna propiedad que combina ubicación estratégica, amplitud y potencial de valorización, ideal para vivienda familiar o inversión patrimonial.\n\nPrecio de venta: $2.200.000.000 COP\n\nPrecio negociable.\n\nSe recibe inmueble como parte de pago hasta por el 50 % del valor, sujeto a evaluación y condiciones de negociación, en Antioquia.", "descEn": "Live in an exclusive space where spaciousness, privacy, and location combine to offer a high-end residential experience.\n\nA spectacular 314 m² duplex penthouse, located in the renowned Praderas del Campestre residential complex—situated directly across from the Club Campestre in one of the most exclusive and highly sought-after areas of Medellín.\n\nFeaturing a double-height design, expansive living areas, and excellent natural light.\n\nProperty Features\n\n314 m² of built area.\n\nDuplex layout with double-height ceilings.\n\nThree or more spacious bedrooms.\n\nMaster suite featuring a walk-in closet, private bathroom, and a 40 m² terrace.\n\nGenerous living and dining areas.\n\nFully equipped kitchen.\n\nStaff quarters with a private bathroom.\n\nTwo independent parking spaces, approximately 20 m² each.\n\nExcellent natural light and ventilation.\n\nResidential Complex Features\n\nGated community with 24-hour security and concierge service, green spaces, and an exclusive residential environment.\n\nLocation\n\nLocated across from the Club Campestre, with easy access to El Poblado, shopping malls, educational institutions, medical clinics, and major thoroughfares in southern Medellín.\n\nA property that combines a strategic location, ample space, and strong appreciation potential—ideal for a family home or as a long-term investment.\n\nSale Price: 2,200,000,000 COP\n\nPrice is negotiable.\n\nPartial payment via another property (up to 50% of the value) may be considered, subject to evaluation and negotiation terms; property must be located in the department of Antioquia.", "photos": []}, {"id": "prop-1796699920366", "titleEs": "CASA DE DOS NIVELES EN VENTA EN SAN ANTONIO DE PEREIRA, RIONEGRO", "titleEn": "CASA DE DOS NIVELES EN VENTA EN SAN ANTONIO DE PEREIRA, RIONEGRO", "location": "Envigado, Antioquia", "badge": "Disponible", "priceCop": 810000000, "descEs": "Precio de venta: $810.000.000 negociables\n\nExcelente oportunidad de inversión en San Antonio de Pereira, Rionegro, uno de los sectores más atractivos y de mayor valorización del Oriente Antioqueño. Esta acogedora casa de dos niveles, con 148 m 2 construidos, ofrece espacios cómodos y funcionales en un entorno residencial tranquilo, seguro y con excelente conectividad.\n\nCaracterísticas del inmueble\n\nÁrea construida de 148 m², área total de 148 m², dos niveles, sala comedor amplia, 3 alcobas, 3 baños, 3 clósets, cocina funcional, zona de ropas, patio, jardín y antejardín, cuarto útil, garaje sencillo con control remoto, ventanales con vitrales de colores y pisos en cerámica.\n\nCaracterísticas de la unidad y costos\n\nEstrato 5, unidad residencial con vigilancia las 24 horas, administración de $140.000 mensuales e impuesto predial de $1.200.000 anuales.\n\nUbicación y entorno\n\nSan Antonio de Pereira es uno de los sectores residenciales más reconocidos de Rionegro por su ambiente tranquilo, oferta gastronómica y cercanía a servicios comerciales. La propiedad cuenta con fácil acceso a supermercados, restaurantes, establecimientos comerciales, instituciones educativas y servicios complementarios. Además, se encuentra a pocos minutos del centro de Rionegro y tiene conexión vial hacia Medellín y otros municipios del Oriente Antioqueño.\n\nUna propiedad que combina ubicación, amplitud y potencial de valorización.", "descEn": "Sale price: $810,000,000 (negotiable)\n\nAn excellent investment opportunity in San Antonio de Pereira, Rionegro—one of the most attractive areas in the Eastern Antioquia region, known for its high potential for appreciation. This inviting two-story home, with 148 m² of built area, offers comfortable, functional living spaces within a quiet, secure residential setting with excellent connectivity.\n\nProperty Features\n\n148 m² of built area; two levels; spacious living-dining room; 3 bedrooms; 3 bathrooms; 3 closets; a functional kitchen; laundry area; patio; garden and front garden; storage room; a single-car garage with remote-controlled access; windows featuring stained glass; and ceramic flooring.\n\nResidential Complex Details and Costs\n\nLocated in a \"stratum 5\" (upper-middle-class) residential complex with 24-hour security. Monthly HOA/management fees are $140,000, and the annual property tax is $1,200,000.\n\nLocation and Surroundings\n\nSan Antonio de Pereira is one of Rionegro’s most well-regarded residential areas, prized for its peaceful atmosphere, diverse dining options, and proximity to commercial services. The property offers easy access to supermarkets, restaurants, shops, educational institutions, and other essential amenities. Furthermore, it is located just minutes from the center of Rionegro, with convenient road access to Medellín and other municipalities in the Eastern Antioquia region.\n\nA property that combines a prime location, ample space, and strong potential for appreciation.", "photos": []}, {"id": "prop-1796700192713", "titleEs": "Coral Bay, vivir e invertir frente al mar", "titleEn": "Coral Bay, vivir e invertir frente al mar", "location": "Emiratos Arabes", "badge": "Disponible", "priceCop": 528468000, "descEs": "Coral Bay está en Ras Al Khaimah, en Emiratos Árabes Unidos, a una hora y media de Dubái.\n\nSon viviendas totalmente amobladas, con playa privada, club náutico y servicios de hotel cinco estrellas.\n\nPrecio desde USD 150.000, que equivalen a unos 550.875 dírhams o 528.468.000 pesos colombianos, según la tasa del 5 de diciembre de 2026.\n\nLa forma de pago es sencilla: la mitad durante la construcción y la otra mitad hasta 3 años después de la entrega.", "descEn": "Coral Bay is located in Ras Al Khaimah, in the United Arab Emirates, an hour and a half from Dubai.\n\nThe properties come fully furnished and feature a private beach, a yacht club, and five-star hotel services.\n\nPrices start at USD 150,000—equivalent to approximately 550,875 dirhams or 528,468,000 Colombian pesos, based on the exchange rate as of December 5, 2026.\n\nThe payment structure is straightforward: half is paid during construction, and the remaining half can be paid over a period of up to 3 years following delivery.", "photos": []}]};
+
+    function formatCop(amount) {
+      return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      }).format(Number(amount) || 0);
+    }
+
+    function formatUsd(amount) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      }).format(Math.round(Number(amount) || 0));
+    }
+
+    function updateCurrencyConversion() {
+      const amount = Number(document.getElementById("currencyAmount").value) || 0;
+      const dir = document.getElementById("currencyDir").value;
+      const rate = Number(state.rateCopPerUsd) || 4100;
+      const outEl = document.getElementById("currencyOutput");
+      const metaEl = document.getElementById("rateMetaInfo");
+
+      if (dir === "COP_TO_USD") {
+        outEl.textContent = "≈ " + formatUsd(amount / rate) + " USD";
+      } else {
+        outEl.textContent = "≈ " + formatCop(amount * rate) + " COP";
+      }
+      metaEl.textContent = state.lang === "en"
+        ? `Rate: 1 USD = ${formatCop(rate)} COP`
+        : `Tasa: 1 USD = ${formatCop(rate)} COP`;
+    }
+
+    const placeholderSvg = "data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27500%27%3E%3Crect width=%27800%27 height=%27500%27 fill=%27%23122848%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23f0d675%27 font-family=%27sans-serif%27 font-size=%2726%27%3EC %26amp%3B J Real Estate%3C/text%3E%3C/svg%3E";
+
+    function parsePhotoList(raw) {
+      if (!raw || typeof raw !== "string") return [];
+      const trimmed = raw.trim();
+      if (!trimmed) return [];
+      const tokens = trimmed.split(/\s*,\s*/);
+      const result = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const part = tokens[i];
+        if (!part) continue;
+        if (/^data:image\/[^;]+;base64$/i.test(part) && i + 1 < tokens.length) {
+          result.push(part + "," + tokens[i + 1]);
+          i++;
+        } else {
+          result.push(part);
+        }
+      }
+      return result.filter(Boolean);
+    }
+
+    let adminUnlocked = false;
+
+    function renderProperties() {
+      const grid = document.getElementById("propertiesGrid");
+      const filter = state.activeFilter || "ALL";
+      const filtered = state.properties.filter((p) => {
+        if (filter === "ALL") return true;
+        const hay = `${p.titleEs} ${p.location} ${p.descEs}`.toUpperCase();
+        return hay.includes(filter);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="info-card" style="grid-column: 1 / -1; text-align:center; padding:32px 20px;">
+            <h3 style="margin-bottom:8px;">${state.lang === "en" ? "No properties published yet" : "Aún no hay propiedades publicadas"}</h3>
+            <p>${state.lang === "en" ? "Open Admin Mode to add your first property with photos from your PC." : "Abre el Modo Admin para agregar tu propiedad con sus fotos desde tu PC."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((prop) => {
+        const title = state.lang === "en" && prop.titleEn ? prop.titleEn : prop.titleEs;
+        const desc = state.lang === "en" && prop.descEn ? prop.descEn : prop.descEs;
+        const usdApprox = formatUsd((Number(prop.priceCop) || 0) / (Number(state.rateCopPerUsd) || 4100));
+        const validPhotos = (prop.photos || []).filter(Boolean);
+        const firstPhoto = validPhotos[0] || placeholderSvg;
+        const photoCount = validPhotos.length || 1;
+        return `
+          <article class="card">
+            <div class="card-media" onclick="openPropertyModal('${prop.id}')">
+              <img src="${firstPhoto}" alt="${title}" onerror="this.onerror=null; this.src='${placeholderSvg}';" />
+              <span class="photo-count">📷 ${photoCount}</span>
+              <span class="status-badge">${prop.badge || "Disponible"}</span>
+              <span class="watermark">C &amp; J Real Estate</span>
+            </div>
+            <div class="card-body">
+              <div class="card-location">${prop.location}</div>
+              <h3 class="card-title">${title}</h3>
+              <p class="card-desc">${desc}</p>
+              <div class="card-price">${formatCop(prop.priceCop)} <span style="font-size:0.84rem; color:var(--text-muted); font-weight:500;">(${usdApprox})</span></div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="openPropertyModal('${prop.id}')">${state.lang === "en" ? "View gallery" : "Ver galería"}</button>
+                ${adminUnlocked ? `<button type="button" class="btn" onclick="editPropertyById('${prop.id}')">${state.lang === "en" ? "Edit" : "Editar"}</button><button type="button" class="btn btn-danger" onclick="deletePropertyById('${prop.id}')">${state.lang === "en" ? "Delete" : "Eliminar"}</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function populatePropertySelect(preferredId) {
+      const sel = document.getElementById("propSelect");
+      if (!sel) return;
+      const currentVal = preferredId || sel.value;
+      if (!state.properties.length) {
+        sel.innerHTML = `<option value="">Sin propiedades</option>`;
+        document.getElementById("propTitleEs").value = "";
+        document.getElementById("propLocation").value = "";
+        document.getElementById("propBadge").value = "Disponible";
+        document.getElementById("propPriceCop").value = "";
+        document.getElementById("propPhotos").value = "";
+        document.getElementById("propDescEs").value = "";
+        document.getElementById("propDescEn").value = "";
+        return;
+      }
+      sel.innerHTML = state.properties.map((p) => `<option value="${p.id}">${p.titleEs}</option>`).join("");
+      const target = state.properties.find((p) => p.id === currentVal) || state.properties[0];
+      sel.value = target.id;
+      loadPropertyIntoEditor(target.id);
+    }
+
+    function editPropertyById(id) {
+      const prop = state.properties.find((item) => item.id === id);
+      if (!prop) return;
+      const panel = document.getElementById("adminPanel");
+      const toggleBtn = document.getElementById("adminToggle");
+      if (panel && !panel.classList.contains("open")) {
+        panel.classList.add("open");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+      }
+      populatePropertySelect(id);
+      const editBox = document.getElementById("editPropertyBox");
+      if (editBox) {
+        editBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      document.getElementById("editPropStatus").textContent = `Editando "${prop.titleEs}". Realiza tus cambios y pulsa "Guardar cambios en propiedad".`;
+    }
+
+    function deletePropertyById(id) {
+      const idx = state.properties.findIndex((item) => item.id === id);
+      if (idx === -1) {
+        document.getElementById("editPropStatus").textContent = "No se encontró la propiedad seleccionada.";
+        return;
+      }
+      const removed = state.properties[idx];
+      if (!confirm(`¿Seguro que deseas eliminar la propiedad "${removed.titleEs}"?`)) {
+        return;
+      }
+      state.properties.splice(idx, 1);
+      if (currentModalProp && currentModalProp.id === id) {
+        currentModalProp = null;
+        document.getElementById("propertyModal").classList.remove("open");
+      }
+      renderProperties();
+      populatePropertySelect();
+      document.getElementById("editPropStatus").textContent = `Propiedad "${removed.titleEs}" eliminada. Recuerda descargar el HTML actualizado para guardar el cambio.`;
+    }
+
+    function loadPropertyIntoEditor(id) {
+      const prop = state.properties.find((item) => item.id === id);
+      if (!prop) return;
+      document.getElementById("propTitleEs").value = prop.titleEs || "";
+      document.getElementById("propLocation").value = prop.location || "";
+      document.getElementById("propBadge").value = prop.badge || "Disponible";
+      document.getElementById("propPriceCop").value = prop.priceCop || 0;
+      document.getElementById("propPhotos").value = (prop.photos || []).join(", ");
+      document.getElementById("propDescEs").value = prop.descEs || "";
+      document.getElementById("propDescEn").value = prop.descEn || "";
+    }
+
+    let currentModalProp = null;
+    let currentPhotoIdx = 0;
+
+    function openPropertyModal(id) {
+      const prop = state.properties.find((p) => p.id === id);
+      if (!prop) return;
+      currentModalProp = prop;
+      currentPhotoIdx = 0;
+      document.getElementById("modalLoc").textContent = prop.location;
+      document.getElementById("modalTitle").textContent = state.lang === "en" && prop.titleEn ? prop.titleEn : prop.titleEs;
+      document.getElementById("modalPrice").textContent = formatCop(prop.priceCop);
+      document.getElementById("modalDesc").textContent = state.lang === "en" && prop.descEn ? prop.descEn : prop.descEs;
+      updateModalGallery();
+      document.getElementById("propertyModal").classList.add("open");
+    }
+
+    function updateModalGallery() {
+      if (!currentModalProp) return;
+      const valid = (currentModalProp.photos || []).filter(Boolean);
+      const photos = valid.length ? valid : [placeholderSvg];
+      currentPhotoIdx = ((currentPhotoIdx % photos.length) + photos.length) % photos.length;
+      const imgEl = document.getElementById("modalImg");
+      imgEl.src = photos[currentPhotoIdx];
+      imgEl.onerror = function() { this.onerror = null; this.src = placeholderSvg; };
+      imgEl.classList.toggle("motion-enabled", Boolean(state.modalMotionEnabled));
+      document.getElementById("photoCounter").textContent = `${currentPhotoIdx + 1} / ${photos.length}`;
+      const thumbsEl = document.getElementById("modalThumbs");
+      thumbsEl.innerHTML = photos.map((src, idx) => `<img src="${src}" class="${idx === currentPhotoIdx ? "active" : ""}" onclick="selectModalPhoto(${idx})" alt="Miniatura ${idx + 1}" />`).join("");
+    }
+
+    function selectModalPhoto(idx) {
+      currentPhotoIdx = idx;
+      updateModalGallery();
+    }
+
+    function applySocialAndCounterUI() {
+      const fbEl = document.getElementById("socialFbLink");
+      const igEl = document.getElementById("socialIgLink");
+      const ttEl = document.getElementById("socialTtLink");
+      const liEl = document.getElementById("socialLiLink");
+      const ytEl = document.getElementById("socialYtLink");
+      const visitEl = document.getElementById("visitCounter");
+
+      if (fbEl) fbEl.href = state.socials.facebook || "https://www.facebook.com/";
+      if (igEl) igEl.href = state.socials.instagram || "https://www.instagram.com/";
+      if (ttEl) ttEl.href = state.socials.tiktok || "https://www.tiktok.com/";
+      if (liEl) liEl.href = state.socials.linkedin || "https://www.linkedin.com/";
+      if (ytEl) ytEl.href = state.socials.youtube || "https://www.youtube.com/";
+
+      const visits = Number(state.visitBaseCount) || 1;
+      if (visitEl) {
+        visitEl.textContent = state.lang === "en" ? `Site visits: ${visits}` : `Visitas al sitio: ${visits}`;
+      }
+
+      const fbInput = document.getElementById("socialFbInput");
+      const igInput = document.getElementById("socialIgInput");
+      const ttInput = document.getElementById("socialTtInput");
+      const liInput = document.getElementById("socialLiInput");
+      const ytInput = document.getElementById("socialYtInput");
+      const visitInput = document.getElementById("visitBaseInput");
+      if (fbInput) fbInput.value = state.socials.facebook || "";
+      if (igInput) igInput.value = state.socials.instagram || "";
+      if (ttInput) ttInput.value = state.socials.tiktok || "";
+      if (liInput) liInput.value = state.socials.linkedin || "";
+      if (ytInput) ytInput.value = state.socials.youtube || "";
+      if (visitInput) visitInput.value = visits;
+    }
+
+    function applyLanguage() {
+      const dict = i18n[state.lang] || i18n.es;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("heroTitle").innerHTML = state.lang === "en"
+        ? "Properties with backing and style at <span>C &amp; J Real Estate</span>"
+        : "Inmuebles con respaldo y estilo en <span>C &amp; J Real Estate</span>";
+      document.getElementById("heroSubtitle").textContent = state.lang === "en"
+        ? "Clear, fast, and close real estate advisory in Antioquia. Explore properties, convert between COP and USD, and share any listing in one click."
+        : "Asesoría inmobiliaria clara, rápida y cercana en Antioquia. Explora nuestras propiedades, convierte precios entre pesos y dólares y comparte cualquier ficha completa con un clic.";
+      updateCurrencyConversion();
+      renderProperties();
+      applySocialAndCounterUI();
+    }
+
+    function applyHeroCover() {
+      const bg = document.getElementById("heroMotionBg");
+      if (!bg) return;
+      bg.style.backgroundImage = state.heroCover ? `url("${state.heroCover}")` : "none";
+      bg.classList.toggle("motion-enabled", Boolean(state.heroMotionEnabled));
+      const toggleBtn = document.getElementById("heroMotionToggle");
+      if (toggleBtn) {
+        toggleBtn.textContent = state.heroMotionEnabled ? "Movimiento portada: ON" : "Movimiento portada: OFF";
+      }
+      const urlInput = document.getElementById("heroCoverUrl");
+      if (urlInput && !state.heroCover.startsWith("data:")) {
+        urlInput.value = state.heroCover;
+      }
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "es" ? "en" : "es";
+      applyLanguage();
+    });
+
+    document.getElementById("adminToggle").addEventListener("click", () => {
+      const panel = document.getElementById("adminPanel");
+      const toggleBtn = document.getElementById("adminToggle");
+      if (panel.classList.contains("open")) {
+        panel.classList.remove("open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        renderProperties();
+        return;
+      }
+      if (!adminUnlocked) {
+        const pin = prompt("Ingresa el PIN de administrador:");
+        if (pin !== "1776") {
+          alert("PIN incorrecto.");
+          return;
+        }
+        adminUnlocked = true;
+      }
+      panel.classList.add("open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      renderProperties();
+    });
+
+    document.getElementById("heroMotionToggle").addEventListener("click", () => {
+      state.heroMotionEnabled = !state.heroMotionEnabled;
+      applyHeroCover();
+    });
+
+    document.getElementById("modalMotionBtn").addEventListener("click", () => {
+      state.modalMotionEnabled = !state.modalMotionEnabled;
+      document.getElementById("modalMotionBtn").textContent = state.modalMotionEnabled
+        ? "Modo video (movimiento): ON"
+        : "Modo video (movimiento): OFF";
+      updateModalGallery();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("propertyModal").classList.remove("open");
+    });
+
+    document.getElementById("prevPhotoBtn").addEventListener("click", () => {
+      currentPhotoIdx -= 1;
+      updateModalGallery();
+    });
+
+    document.getElementById("nextPhotoBtn").addEventListener("click", () => {
+      currentPhotoIdx += 1;
+      updateModalGallery();
+    });
+
+    document.getElementById("currencyAmount").addEventListener("input", updateCurrencyConversion);
+    document.getElementById("currencyDir").addEventListener("change", updateCurrencyConversion);
+    document.getElementById("rateInput").addEventListener("input", (e) => {
+      state.rateCopPerUsd = Number(e.target.value) || 4100;
+      updateCurrencyConversion();
+      renderProperties();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeFilter = btn.getAttribute("data-filter") || "ALL";
+        renderProperties();
+      });
+    });
+
+    document.getElementById("propSelect").addEventListener("change", (e) => {
+      loadPropertyIntoEditor(e.target.value);
+    });
+
+    let pendingNewPropFiles = [];
+    let pendingEditPropFiles = [];
+
+    document.getElementById("savePropBtn").addEventListener("click", () => {
+      const id = document.getElementById("propSelect").value;
+      const prop = state.properties.find((item) => item.id === id);
+      if (!prop) return;
+      prop.titleEs = document.getElementById("propTitleEs").value.trim() || prop.titleEs;
+      prop.location = document.getElementById("propLocation").value.trim() || prop.location;
+      prop.badge = document.getElementById("propBadge").value;
+      prop.priceCop = Number(document.getElementById("propPriceCop").value) || prop.priceCop;
+      const rawPhotos = parsePhotoList(document.getElementById("propPhotos").value);
+      const combinedPhotos = [...rawPhotos, ...pendingEditPropFiles];
+      if (combinedPhotos.length) {
+        prop.photos = combinedPhotos;
+      }
+      pendingEditPropFiles = [];
+      renderThumbPreviews("editPropFilePreview", []);
+      const editFileInput = document.getElementById("propPhotoFiles");
+      if (editFileInput) editFileInput.value = "";
+      prop.descEs = document.getElementById("propDescEs").value.trim() || prop.descEs;
+      prop.descEn = document.getElementById("propDescEn").value.trim() || prop.descEn;
+      document.getElementById("editPropStatus").textContent = "Cambios guardados en la propiedad.";
+      renderProperties();
+      populatePropertySelect();
+      document.getElementById("propSelect").value = prop.id;
+      loadPropertyIntoEditor(prop.id);
+    });
+
+    document.getElementById("deletePropBtn").addEventListener("click", () => {
+      const id = document.getElementById("propSelect").value;
+      if (!id) {
+        document.getElementById("editPropStatus").textContent = "No hay propiedades para eliminar.";
+        return;
+      }
+      deletePropertyById(id);
+    });
+
+    document.getElementById("addPropBtn").addEventListener("click", () => {
+      const titleEs = document.getElementById("newPropTitleEs").value.trim();
+      const location = document.getElementById("newPropLocation").value.trim() || "Envigado, Antioquia";
+      const badge = document.getElementById("newPropBadge").value;
+      const priceCop = Number(document.getElementById("newPropPriceCop").value) || 500000000;
+      const textPhotos = parsePhotoList(document.getElementById("newPropPhotos").value);
+      const finalPhotos = [...textPhotos, ...pendingNewPropFiles];
+      const descEs = document.getElementById("newPropDescEs").value.trim() || "Inmueble disponible en excelente ubicación.";
+      const descEn = document.getElementById("newPropDescEn").value.trim() || descEs;
+      if (!titleEs) {
+        document.getElementById("newPropStatus").textContent = "Escribe un título para la propiedad.";
+        return;
+      }
+      const newProp = {
+        id: "prop-" + Date.now(),
+        titleEs,
+        titleEn: titleEs,
+        location,
+        badge,
+        priceCop,
+        descEs,
+        descEn,
+        photos: finalPhotos.length ? finalPhotos : [placeholderSvg]
+      };
+      state.properties.push(newProp);
+      pendingNewPropFiles = [];
+      renderThumbPreviews("newPropFilePreview", []);
+      document.getElementById("newPropTitleEs").value = "";
+      document.getElementById("newPropLocation").value = "";
+      document.getElementById("newPropPriceCop").value = "";
+      document.getElementById("newPropPhotos").value = "";
+      document.getElementById("newPropDescEs").value = "";
+      document.getElementById("newPropDescEn").value = "";
+      const newFileInput = document.getElementById("newPropPhotoFiles");
+      if (newFileInput) newFileInput.value = "";
+      document.getElementById("newPropStatus").textContent = `Propiedad "${titleEs}" agregada con ${finalPhotos.length} foto(s).`;
+      renderProperties();
+      populatePropertySelect();
+      document.getElementById("propSelect").value = newProp.id;
+      loadPropertyIntoEditor(newProp.id);
+    });
+
+    document.getElementById("saveSocialBtn").addEventListener("click", () => {
+      state.socials = {
+        facebook: document.getElementById("socialFbInput").value.trim() || "https://www.facebook.com/",
+        instagram: document.getElementById("socialIgInput").value.trim() || "https://www.instagram.com/",
+        tiktok: document.getElementById("socialTtInput").value.trim() || "https://www.tiktok.com/",
+        linkedin: document.getElementById("socialLiInput").value.trim() || "https://www.linkedin.com/",
+        youtube: document.getElementById("socialYtInput").value.trim() || "https://www.youtube.com/"
+      };
+      const parsedVisits = parseInt(document.getElementById("visitBaseInput").value, 10);
+      state.visitBaseCount = Number.isFinite(parsedVisits) && parsedVisits >= 0 ? parsedVisits : 1;
+      applySocialAndCounterUI();
+      document.getElementById("socialLinksStatus").textContent = "Redes sociales y contador de visitas actualizados.";
+    });
+
+    // Hero cover URL & PC file upload
+    function readFilesAsDataUrls(fileList, callback) {
+      const files = Array.from(fileList || []).filter((file) => file.type.startsWith("image/"));
+      if (!files.length) {
+        callback([]);
+        return;
+      }
+      const readers = files.map((file) => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      }));
+      Promise.all(readers).then((results) => callback(results.filter(Boolean)));
+    }
+
+    function renderThumbPreviews(containerId, urls) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = urls.map((u) => `<img src="${u}" alt="Vista previa" style="width:52px; height:38px; object-fit:cover; border-radius:4px; border:1px solid var(--border-soft);" />`).join("");
+    }
+
+    const heroCoverUrlInput = document.getElementById("heroCoverUrl");
+    if (heroCoverUrlInput) {
+      heroCoverUrlInput.addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          state.heroCover = val;
+          applyHeroCover();
+          renderThumbPreviews("heroCoverPreview", [val]);
+          document.getElementById("heroCoverStatus").textContent = "Portada actualizada desde enlace/ruta.";
+        }
+      });
+    }
+
+    const heroCoverFileInput = document.getElementById("heroCoverFile");
+    if (heroCoverFileInput) {
+      heroCoverFileInput.addEventListener("change", (e) => {
+        readFilesAsDataUrls(e.target.files, (dataUrls) => {
+          if (dataUrls.length) {
+            state.heroCover = dataUrls[0];
+            applyHeroCover();
+            renderThumbPreviews("heroCoverPreview", [dataUrls[0]]);
+            document.getElementById("heroCoverStatus").textContent = "Portada cargada desde tu PC.";
+          }
+        });
+      });
+    }
+
+    const newPropPhotoFilesInput = document.getElementById("newPropPhotoFiles");
+    if (newPropPhotoFilesInput) {
+      newPropPhotoFilesInput.addEventListener("change", (e) => {
+        readFilesAsDataUrls(e.target.files, (dataUrls) => {
+          pendingNewPropFiles = dataUrls;
+          renderThumbPreviews("newPropFilePreview", pendingNewPropFiles);
+          document.getElementById("newPropStatus").textContent = dataUrls.length
+            ? `${dataUrls.length} foto(s) lista(s) desde tu PC.`
+            : "";
+        });
+      });
+    }
+
+    const propPhotoFilesInput = document.getElementById("propPhotoFiles");
+    if (propPhotoFilesInput) {
+      propPhotoFilesInput.addEventListener("change", (e) => {
+        readFilesAsDataUrls(e.target.files, (dataUrls) => {
+          pendingEditPropFiles = dataUrls;
+          renderThumbPreviews("editPropFilePreview", pendingEditPropFiles);
+          document.getElementById("editPropStatus").textContent = dataUrls.length
+            ? `${dataUrls.length} foto(s) cargada(s) desde tu PC. Pulsa "Guardar cambios en propiedad".`
+            : "";
+        });
+      });
+    }
+
+    // Patch savePropBtn and addPropBtn to include uploaded PC files
+
+
+    // Accessibility popover
+    const a11yBtn = document.getElementById("a11yToggleBtn");
+    const a11yPopover = document.getElementById("a11yPopover");
+    a11yBtn.addEventListener("click", () => {
+      const open = a11yPopover.classList.toggle("open");
+      a11yBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    document.getElementById("a11yContrastBtn").addEventListener("click", () => {
+      state.a11y.highContrast = !state.a11y.highContrast;
+      document.body.classList.toggle("a11y-high-contrast", state.a11y.highContrast);
+      document.getElementById("a11yContrastBtn").classList.toggle("active", state.a11y.highContrast);
+    });
+
+    document.querySelectorAll("[data-font-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const scale = btn.getAttribute("data-font-scale");
+        state.a11y.fontScale = scale;
+        document.body.classList.remove("a11y-font-lg", "a11y-font-xl");
+        if (scale === "lg") document.body.classList.add("a11y-font-lg");
+        if (scale === "xl") document.body.classList.add("a11y-font-xl");
+        document.querySelectorAll("[data-font-scale]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("a11yLinksBtn").addEventListener("click", () => {
+      state.a11y.highlightLinks = !state.a11y.highlightLinks;
+      document.body.classList.toggle("a11y-highlight-links", state.a11y.highlightLinks);
+      document.getElementById("a11yLinksBtn").classList.toggle("active", state.a11y.highlightLinks);
+    });
+
+    document.getElementById("a11yResetBtn").addEventListener("click", () => {
+      state.a11y = { highContrast: false, fontScale: "normal", highlightLinks: false };
+      document.body.classList.remove("a11y-high-contrast", "a11y-font-lg", "a11y-font-xl", "a11y-highlight-links");
+      document.getElementById("a11yContrastBtn").classList.remove("active");
+      document.getElementById("a11yLinksBtn").classList.remove("active");
+      document.querySelectorAll("[data-font-scale]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-font-scale") === "normal");
+      });
+    });
+
+    // Privacy modal
+    document.getElementById("openPrivacyBtn").addEventListener("click", () => {
+      document.getElementById("privacyBodyContent").innerHTML = `
+        <p><strong>C &amp; J Real Estate</strong> respeta y protege los datos personales de sus clientes, propietarios e inversionistas conforme a la normativa vigente en Colombia (Ley 1581 de 2012).</p>
+        <p>La información suministrada a través de canales directos (WhatsApp, teléfono o correo electrónico) se utiliza únicamente para brindar asesoría inmobiliaria, agendar visitas y gestionar trámites relacionados con los inmuebles.</p>
+      `;
+      document.getElementById("privacyModal").classList.add("open");
+    });
+
+    document.getElementById("closePrivacyBtn").addEventListener("click", () => {
+      document.getElementById("privacyModal").classList.remove("open");
+    });
+
+    // Download HTML
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      const serializedState = JSON.stringify(state);
+      const currentDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+        /const state = \{[\s\S]*?\n    \};/,
+        "const state = " + serializedState + ";"
+      );
+      const blob = new Blob([currentDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Interested client forms (inside property gallery modal & below properties gallery)
+    function buildWaUrl(messageText) {
+      const baseWa = (state.contact && state.contact.waHref) || "https://wa.me/573234394308";
+      const sep = baseWa.includes("?") ? "&" : "?";
+      return `${baseWa}${sep}text=${encodeURIComponent(messageText)}`;
+    }
+
+    const modalLeadForm = document.getElementById("modalLeadForm");
+    if (modalLeadForm) {
+      modalLeadForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("modalLeadName").value.trim();
+        const phone = document.getElementById("modalLeadPhone").value.trim();
+        const email = document.getElementById("modalLeadEmail").value.trim();
+        const msg = document.getElementById("modalLeadMsg").value.trim();
+        const propTitle = currentModalProp ? (state.lang === "en" && currentModalProp.titleEn ? currentModalProp.titleEn : currentModalProp.titleEs) : "Propiedad";
+        const propLoc = currentModalProp ? currentModalProp.location : "";
+        const text = [
+          `Hola C & J Real Estate, me interesa esta propiedad: ${propTitle}${propLoc ? " (" + propLoc + ")" : ""}.`,
+          `Nombre: ${name}`,
+          `Teléfono/WhatsApp: ${phone}`,
+          email ? `Correo: ${email}` : "",
+          msg ? `Mensaje: ${msg}` : ""
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("modalLeadStatus").textContent = "Abriendo WhatsApp con tus datos y la propiedad seleccionada...";
+        window.open(buildWaUrl(text), "_blank", "noopener");
+      });
+
+      document.getElementById("modalLeadCopyBtn").addEventListener("click", () => {
+        const name = document.getElementById("modalLeadName").value.trim();
+        const phone = document.getElementById("modalLeadPhone").value.trim();
+        const email = document.getElementById("modalLeadEmail").value.trim();
+        const msg = document.getElementById("modalLeadMsg").value.trim();
+        const propTitle = currentModalProp ? currentModalProp.titleEs : "Propiedad";
+        const summary = `Interés en: ${propTitle} | Nombre: ${name || "-"} | Tel: ${phone || "-"} | Correo: ${email || "-"} | Mensaje: ${msg || "-"}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        document.getElementById("modalLeadStatus").textContent = "Resumen copiado.";
+      });
+    }
+
+    const galleryLeadForm = document.getElementById("galleryLeadForm");
+    if (galleryLeadForm) {
+      galleryLeadForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("galleryLeadName").value.trim();
+        const phone = document.getElementById("galleryLeadPhone").value.trim();
+        const email = document.getElementById("galleryLeadEmail").value.trim();
+        const zone = document.getElementById("galleryLeadZone").value.trim();
+        const msg = document.getElementById("galleryLeadMsg").value.trim();
+        const text = [
+          "Hola C & J Real Estate, quiero recibir asesoría desde la galería de propiedades.",
+          `Nombre: ${name}`,
+          `Teléfono/WhatsApp: ${phone}`,
+          email ? `Correo: ${email}` : "",
+          zone ? `Zona / Inmueble de interés: ${zone}` : "",
+          msg ? `Comentarios: ${msg}` : ""
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("galleryLeadStatus").textContent = "Abriendo WhatsApp con tus datos de contacto...";
+        window.open(buildWaUrl(text), "_blank", "noopener");
+      });
+
+      document.getElementById("galleryLeadCopyBtn").addEventListener("click", () => {
+        const name = document.getElementById("galleryLeadName").value.trim();
+        const phone = document.getElementById("galleryLeadPhone").value.trim();
+        const email = document.getElementById("galleryLeadEmail").value.trim();
+        const zone = document.getElementById("galleryLeadZone").value.trim();
+        const msg = document.getElementById("galleryLeadMsg").value.trim();
+        const summary = `Nombre: ${name || "-"} | Tel: ${phone || "-"} | Correo: ${email || "-"} | Interés: ${zone || "-"} | Comentarios: ${msg || "-"}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        document.getElementById("galleryLeadStatus").textContent = "Datos copiados.";
+      });
+    }
+
+    // Initialize
+    applyHeroCover();
+    applyLanguage();
+    populatePropertySelect();
+  </script>
+
+
+
+</body></html>
