@@ -2040,7 +2040,24 @@ Renta o subdivisión familiar.</p>
       if (ytInput) ytInput.value = state.socials.youtube || "";
       if (visitInput) visitInput.value = visits;
     }
-
+const i18n = new Proxy(
+  {
+    es: {},
+    en: {}
+  },
+  {
+    get(target, lang) {
+      const base = target[lang] || target.es || {};
+      return new Proxy(base, {
+        get(dict, prop) {
+          return prop in dict ? dict[prop] : "";
+        }
+      });
+    }
+  }
+);
+     
+    
     function applyLanguage() {
       const dict = i18n[state.lang] || i18n.es;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
